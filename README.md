@@ -70,6 +70,7 @@ docker compose --profile "*" down
 
 > [!CAUTION]
 > Adding `-v` removes named volumes and **resets all data**:
+>
 > ```bash
 > docker compose --profile "*" down -v
 > ```
@@ -117,10 +118,10 @@ flowchart LR
 
 ### Core Services <sub>always on</sub>
 
-| Service | Image | Port | Notes and credentials |
-| :--- | :--- | :---: | :--- |
+| Service      | Image                    |  Port  | Notes and credentials                                                                       |
+| :----------- | :----------------------- | :----: | :------------------------------------------------------------------------------------------ |
 | **postgres** | `pgvector/pgvector:pg16` | `5432` | User / password / DB: `lab` / `lab` / `lab`<br />`wal_level=logical`, `max_connections=300` |
-| **redis** | `redis:7-alpine` | `6379` | Append-only persistence (`--appendonly yes`) |
+| **redis**    | `redis:7-alpine`         | `6379` | Append-only persistence (`--appendonly yes`)                                                |
 
 ### Optional Profiles
 
@@ -130,10 +131,10 @@ flowchart LR
 <summary><b>Databases</b> &nbsp; <code>geo</code> <code>mongo</code></summary>
 <br />
 
-| Profile | Service | Image | Port | Notes and credentials |
-| :--- | :--- | :--- | :---: | :--- |
-| `geo` | **postgis** | `postgis/postgis:16-3.4` | `5433` | User / password / DB: `lab` / `lab` / `geo` |
-| `mongo` | **mongo** | `mongo:7` | `27017` | Single-node replica set `rs0`, auto-initiated via healthcheck |
+| Profile | Service     | Image                    |  Port   | Notes and credentials                                         |
+| :------ | :---------- | :----------------------- | :-----: | :------------------------------------------------------------ |
+| `geo`   | **postgis** | `postgis/postgis:16-3.4` | `5433`  | User / password / DB: `lab` / `lab` / `geo`                   |
+| `mongo` | **mongo**   | `mongo:7`                | `27017` | Single-node replica set `rs0`, auto-initiated via healthcheck |
 
 </details>
 
@@ -141,11 +142,11 @@ flowchart LR
 <summary><b>Messaging</b> &nbsp; <code>rabbitmq</code> <code>kafka</code></summary>
 <br />
 
-| Profile | Service | Image | Ports | Notes and credentials |
-| :--- | :--- | :--- | :---: | :--- |
-| `rabbitmq` | **rabbitmq** | `rabbitmq:3.13-management` | `5672`<br />`15672` | AMQP on `5672`<br />Management UI on `15672` (`lab` / `lab`) |
-| `kafka` | **redpanda** | `redpandadata/redpanda:v24.2.7` | `19092` | External Kafka broker at `localhost:19092` |
-| `kafka` | **redpanda-console** | `redpandadata/console:v2.7.2` | `8080` | Web UI for Redpanda |
+| Profile    | Service              | Image                           |        Ports        | Notes and credentials                                        |
+| :--------- | :------------------- | :------------------------------ | :-----------------: | :----------------------------------------------------------- |
+| `rabbitmq` | **rabbitmq**         | `rabbitmq:3.13-management`      | `5672`<br />`15672` | AMQP on `5672`<br />Management UI on `15672` (`lab` / `lab`) |
+| `kafka`    | **redpanda**         | `redpandadata/redpanda:v24.2.7` |       `19092`       | External Kafka broker at `localhost:19092`                   |
+| `kafka`    | **redpanda-console** | `redpandadata/console:v2.7.2`   |       `8080`        | Web UI for Redpanda                                          |
 
 </details>
 
@@ -153,11 +154,11 @@ flowchart LR
 <summary><b>Storage, Search and Mail</b> &nbsp; <code>storage</code> <code>search</code> <code>mail</code></summary>
 <br />
 
-| Profile | Service | Image | Ports | Notes and credentials |
-| :--- | :--- | :--- | :---: | :--- |
-| `storage` | **minio** | `minio/minio:latest` | `9000`<br />`9001` | S3 API on `9000`, console on `9001`<br />`lab` / `labsecret123` |
-| `search` | **meilisearch** | `getmeili/meilisearch:v1.10` | `7700` | `MEILI_ENV=development`<br />Master key: `lab_master_key_change_me` |
-| `mail` | **mailpit** | `axllent/mailpit:latest` | `1025`<br />`8025` | SMTP on `1025`, web UI on `8025` |
+| Profile   | Service         | Image                        |       Ports        | Notes and credentials                                               |
+| :-------- | :-------------- | :--------------------------- | :----------------: | :------------------------------------------------------------------ |
+| `storage` | **minio**       | `minio/minio:latest`         | `9000`<br />`9001` | S3 API on `9000`, console on `9001`<br />`lab` / `labsecret123`     |
+| `search`  | **meilisearch** | `getmeili/meilisearch:v1.10` |       `7700`       | `MEILI_ENV=development`<br />Master key: `lab_master_key_change_me` |
+| `mail`    | **mailpit**     | `axllent/mailpit:latest`     | `1025`<br />`8025` | SMTP on `1025`, web UI on `8025`                                    |
 
 </details>
 
@@ -165,11 +166,11 @@ flowchart LR
 <summary><b>Observability</b> &nbsp; <code>observability</code></summary>
 <br />
 
-| Profile | Service | Image | Ports | Notes and credentials |
-| :--- | :--- | :--- | :---: | :--- |
-| `observability` | **jaeger** | `jaegertracing/all-in-one:1.60` | `16686`<br />`4317`<br />`4318` | UI on `16686`<br />OTLP gRPC on `4317`, OTLP HTTP on `4318` |
-| `observability` | **prometheus** | `prom/prometheus:v2.54.1` | `9090` | Scrapes project `/metrics` endpoints |
-| `observability` | **grafana** | `grafana/grafana:11.2.0` | `3001` | Maps to container port `3000`<br />`lab` / `lab` |
+| Profile         | Service        | Image                           |              Ports              | Notes and credentials                                       |
+| :-------------- | :------------- | :------------------------------ | :-----------------------------: | :---------------------------------------------------------- |
+| `observability` | **jaeger**     | `jaegertracing/all-in-one:1.60` | `16686`<br />`4317`<br />`4318` | UI on `16686`<br />OTLP gRPC on `4317`, OTLP HTTP on `4318` |
+| `observability` | **prometheus** | `prom/prometheus:v2.54.1`       |             `9090`              | Scrapes project `/metrics` endpoints                        |
+| `observability` | **grafana**    | `grafana/grafana:11.2.0`        |             `3001`              | Maps to container port `3000`<br />`lab` / `lab`            |
 
 </details>
 
@@ -178,12 +179,12 @@ flowchart LR
 <div align="center">
 
 | [Redpanda Console](http://localhost:8080) | [RabbitMQ](http://localhost:15672) | [MinIO](http://localhost:9001) | [Mailpit](http://localhost:8025) |
-| :---: | :---: | :---: | :---: |
-| `:8080` | `:15672` | `:9001` | `:8025` |
+| :---------------------------------------: | :--------------------------------: | :----------------------------: | :------------------------------: |
+|                  `:8080`                  |              `:15672`              |            `:9001`             |             `:8025`              |
 
 | [Jaeger](http://localhost:16686) | [Prometheus](http://localhost:9090) | [Grafana](http://localhost:3001) | [Meilisearch](http://localhost:7700) |
-| :---: | :---: | :---: | :---: |
-| `:16686` | `:9090` | `:3001` | `:7700` |
+| :------------------------------: | :---------------------------------: | :------------------------------: | :----------------------------------: |
+|             `:16686`             |               `:9090`               |             `:3001`              |               `:7700`                |
 
 </div>
 
@@ -194,19 +195,20 @@ flowchart LR
 > [!WARNING]
 > `docker-compose.yaml` currently mounts `./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro`.
 > Before running `--profile observability`, either:
+>
 > - change the mount to `./prometheus.yaml:/etc/prometheus/prometheus.yml:ro`, or
 > - move `prometheus.yaml` to `infra/prometheus.yml`
 
 ## Repository Files
 
-| File | Purpose |
-| :--- | :--- |
-| [`package.json`](./package.json) | Package metadata, ESM configuration and `pnpm` version |
-| [`docker-compose.yaml`](./docker-compose.yaml) | Local infrastructure stack with optional profiles |
-| [`prometheus.yaml`](./prometheus.yaml) | Prometheus scrape config for ports `4001` to `4100` |
-| [`.editorconfig`](./.editorconfig) | Shared editor formatting settings |
-| [`.gitattributes`](./.gitattributes) | Line-ending normalization and binary handling |
-| [`.gitignore`](./.gitignore) | Ignores `node_modules/` and `.env*` files |
+| File                                           | Purpose                                                |
+| :--------------------------------------------- | :----------------------------------------------------- |
+| [`package.json`](./package.json)               | Package metadata, ESM configuration and `pnpm` version |
+| [`docker-compose.yaml`](./docker-compose.yaml) | Local infrastructure stack with optional profiles      |
+| [`prometheus.yaml`](./prometheus.yaml)         | Prometheus scrape config for ports `4001` to `4100`    |
+| [`.editorconfig`](./.editorconfig)             | Shared editor formatting settings                      |
+| [`.gitattributes`](./.gitattributes)           | Line-ending normalization and binary handling          |
+| [`.gitignore`](./.gitignore)                   | Ignores `node_modules/` and `.env*` files              |
 
 ---
 
