@@ -1,0 +1,139 @@
+name: 100-backend-projects
+
+# Core (always on): postgres, redis
+# Optional profiles: mongo, rabbitmq, kafka, storage, search, mail, geo, observability
+# Example: docker compose --profile kafka --profile storage up -d
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+      POSTGRES_DB: lab
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_connections=300"]
+    ports: ["5432:5432"]
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+    volumes: [redis_data:/data]
+
+  postgis:
+    image: postgis/postgis:16-3.4
+    profiles: [geo]
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+      POSTGRES_DB: geo
+    ports: ["5433:5432"]
+    volumes: [postgis_data:/var/lib/postgresql/data]
+
+  mongo:
+    image: mongo:7
+    profiles: [mongo]
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "try{rs.status().ok}catch(e){rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok}",
+        ]
+      interval: 10s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    profiles: [rabbitmq]
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: lab
+    ports: ["5672:5672", "15672:15672"]
+    volumes: [rabbit_data:/var/lib/rabbitmq]
+
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    profiles: [kafka]
+    command:
+      - redpanda start --smp 1 --memory 1G --overprovisioned --node-id 0
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092"]
+    volumes: [redpanda_data:/var/lib/redpanda/data]
+
+  redpanda-console:
+    image: redpandadata/console:v2.7.2
+    profiles: [kafka]
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+    ports: ["8080:8080"]
+    depends_on: [redpanda]
+
+  minio:
+    image: minio/minio:latest
+    profiles: [storage]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: lab
+      MINIO_ROOT_PASSWORD: labsecret123
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio_data:/data]
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.10
+    profiles: [search]
+    environment:
+      MEILI_MASTER_KEY: lab_master_key_change_me
+      MEILI_ENV: development
+    ports: ["7700:7700"]
+    volumes: [meili_data:/meili_data]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: [mail]
+    ports: ["1025:1025", "8025:8025"]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    profiles: [observability]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["16686:16686", "4317:4317", "4318:4318"]
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    profiles: [observability]
+    volumes: [./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    profiles: [observability]
+    environment:
+      GF_SECURITY_ADMIN_USER: lab
+      GF_SECURITY_ADMIN_PASSWORD: lab
+    ports: ["3001:3000"]
+    volumes: [grafana_data:/var/lib/grafana]
+
+volumes:
+  pg_data:
+  redis_data:
+  postgis_data:
+  mongo_data:
+  rabbit_data:
+  redpanda_data:
+  minio_data:
+  meili_data:
+  grafana_data:

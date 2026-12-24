@@ -1,0 +1,12 @@
+node_modules/
+logs/
+dist/
+build/
+coverage/
+pnpm-lock.yaml
+.env
+.env.*
+.git/
+*.min.js
+*.log
+*.log.gz

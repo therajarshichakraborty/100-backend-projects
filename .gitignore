@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.env.dev
+.env.prod
+
+# Logs (keep folder via .gitkeep)
+logs/*
+!logs/.gitkeep
