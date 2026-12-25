@@ -2,25 +2,27 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import express from 'express';
-import { createServer } from 'node:http';
-import path from "node:path"
+import http from 'node:http';
+import path from 'node:path';
 import compression from 'compression';
 import helmet from 'helmet';
 import cors from 'cors';
+import db from './database.config.js';
 
 class InitServer {
+  static PORT = Number(process.env.PORT || 7000);
+  static HOST = String(process.env.HOST || 'localhost');
 
-  PORT = Number(process.env.PORT || 7000);
-  HOST = String(process.env.HOST || 'localhost');
-
-  async initServer() {
+  static async initServer() {
     const expressApplication = express();
-    const server = createServer(expressApplication);
+    const server = http.createServer(expressApplication);
+
+    await db.database();
 
     expressApplication
       .use(express.json({ limit: '50kb' }))
       .use(express.urlencoded({ extended: true, limit: '50kb' }))
-      .use(express.static(path.resolve(__dirname, "../public")))
+      .use(express.static(path.resolve(__dirname, '../public')))
       .use(compression({ threshold: 0 }))
       .use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }))
       .use(cors({ origin: '*' }))
@@ -31,10 +33,10 @@ class InitServer {
         res.status(200).json({ message: 'OK' });
       });
 
-    return server;
+    return server ?? null;
   }
 
-  startServer() {
+  static startServer() {
     const server = this.initServer();
 
     server.listen(this.PORT, this.HOST, function () {
@@ -45,4 +47,3 @@ class InitServer {
 
 const initServer = new InitServer();
 initServer.startServer();
-
