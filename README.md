@@ -14,7 +14,6 @@
   <a href="https://docs.docker.com/get-started/get-docker/"><img src="https://skillicons.dev/icons?i=docker" width="80" height="80" alt="Docker" /></a>
 </p>
 
-
 <p>
   <sub>ESM is enabled with <code>"type": "module"</code>, and the pnpm version is pinned by <code>packageManager</code> in <code>package.json</code>.</sub>
 </p>
