@@ -1,18 +1,6 @@
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:38bdf8&height=230&section=header&text=100%20Backend%20Projects&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Build%20them%20all.%20Make%20backend%20concepts%20rock-solid.&descAlignY=60&descSize=18&animation=fadeIn" width="100%" alt="100 Backend Projects" />
-
-<p>
-  <a href="#prerequisites"><b>Prerequisites</b></a> &nbsp;•&nbsp;
-  <a href="#quick-start"><b>Quick Start</b></a> &nbsp;•&nbsp;
-  <a href="#infrastructure"><b>Infrastructure</b></a> &nbsp;•&nbsp;
-  <a href="#observability"><b>Observability</b></a> &nbsp;•&nbsp;
-  <a href="#repository-files"><b>Files</b></a>
-</p>
-
+<h1>100 Backend Projects</h1>
 </div>
-
----
 
 ## Prerequisites
 
@@ -26,13 +14,6 @@
   <a href="https://docs.docker.com/get-started/get-docker/"><img src="https://skillicons.dev/icons?i=docker" width="80" height="80" alt="Docker" /></a>
 </p>
 
-<p>
-  <a href="https://nodejs.org/en/download"><img src="https://img.shields.io/badge/Node.js-ESM-339933?style=for-the-badge&labelColor=0f172a" alt="Node.js with ESM" /></a>
-  &nbsp;
-  <a href="https://pnpm.io/installation"><img src="https://img.shields.io/badge/pnpm-12.30.1-F69220?style=for-the-badge&labelColor=0f172a" alt="pnpm 12.30.1" /></a>
-  &nbsp;
-  <a href="https://docs.docker.com/get-started/get-docker/"><img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&labelColor=0f172a" alt="Docker with Compose" /></a>
-</p>
 
 <p>
   <sub>ESM is enabled with <code>"type": "module"</code>, and the pnpm version is pinned by <code>packageManager</code> in <code>package.json</code>.</sub>
@@ -217,7 +198,5 @@ flowchart LR
 **Built by [Rajarshi Chakraborty](https://github.com/therajarshichakraborty)**
 
 <sub>Released under the ISC License</sub>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:38bdf8&height=110&section=footer" width="100%" alt="" />
 
 </div>
