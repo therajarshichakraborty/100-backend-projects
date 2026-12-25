@@ -1,10 +1,8 @@
 import { eq } from 'drizzle-orm';
-import logger from './config/logger.config.js';
 import db from './database.config.js';
 import { authSchema } from './schema.js';
 
 class AuthRepository {
-
   static async findByName(name) {
     try {
       const [user] = await db
@@ -18,7 +16,6 @@ class AuthRepository {
       throw new Error('Failed to find user by name');
     }
   }
-
 
   static async findByEmail(email) {
     try {
