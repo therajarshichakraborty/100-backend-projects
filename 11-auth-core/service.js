@@ -7,13 +7,13 @@ async function validateEmailAndUsername(email, userName) {
     authRepository.findByUserName(userName.trim().toLowerCase()),
   ]);
 
-  return { existingEmail, existingUserName }
-};
+  return { existingEmail, existingUserName };
+}
 
 class AuthService {
   async registerUser(name, userName, email, password) {
     try {
-      const {existingEmail, existingUserName} = await validateEmailAndUsername();
+      const { existingEmail, existingUserName } = await validateEmailAndUsername();
 
       if (existingEmail && existingUserName) throw new Error('User already exists');
 
@@ -40,7 +40,7 @@ class AuthService {
 
   async loginUser(password) {
     try {
-      const {existingEmail, existingUserName} = await validateEmailAndUsername();
+      const { existingEmail, existingUserName } = await validateEmailAndUsername();
 
       if (!existingEmail && !existingUserName)
         throw new Error('User does not already exists  in the database');
