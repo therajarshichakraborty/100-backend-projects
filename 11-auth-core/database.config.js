@@ -6,7 +6,7 @@ import Database from 'better-sqlite3';
 
 class DB {
   static database() {
-    const sqlite = new Database('data/auth.sqlite');
+    const sqlite = new Database('./data/auth.sqlite');
     return drizzle({ client: sqlite });
   }
 }
