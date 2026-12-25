@@ -7,7 +7,6 @@ httpStream.write('GET /api/v1/health 200 42 - 3.412 ms');
 logger.verbose('Cache miss for key users:profile:42', { ttl: 300 });
 logger.debug('Loaded configuration payload', { logDir: LOG_DIR });
 
-// Wait briefly for daily rotate file streams to flush before exiting
 setTimeout(() => {
   logger.end();
 }, 200);
