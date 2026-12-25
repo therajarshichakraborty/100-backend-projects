@@ -12,6 +12,7 @@ class AuthRouter {
     this.router.post('/register', authController.registerUser);
     this.router.post('/login', authController.loginUser);
     this.router.post('/forget-password', authController.forgetPassword);
+    this.router.get('/dashboard', requireAuth);
   }
 }
 
