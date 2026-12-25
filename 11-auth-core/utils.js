@@ -1,13 +1,13 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
-const salt = Number(process.env.SALT) || 12;
-const jwtSecret = String(process.env.JWT_SECRET);
-
 class Core {
+  salt = Number(process.env.SALT) || 12;
+  jwtSecret = String(process.env.JWT_SECRET);
+
   async hashPassword(password) {
     try {
-      return await bcrypt.hash(password, salt);
+      return await bcrypt.hash(password, this.salt);
     } catch (error) {
       console.error(error);
       throw new Error('Failed to hash password');
