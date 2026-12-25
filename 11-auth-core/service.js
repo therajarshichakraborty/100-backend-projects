@@ -1,20 +1,27 @@
 import { authRepository } from './repository';
 import { core } from './utils';
+
+async function validateEmailAndUsername(email, userName) {
+  const [existingEmail, existingUserName] = await Promise.all([
+    authRepository.findByEmail(email.trim().toLowerCase()),
+    authRepository.findByUserName(userName.trim().toLowerCase()),
+  ]);
+
+  return { existingEmail, existingUserName }
+};
+
 class AuthService {
   async registerUser(name, userName, email, password) {
     try {
-      const [existingEmail, existingUserName] = await Promise.all([
-        authRepository.findByEmail(email.trim().toLowerCase()),
-        authRepository.findByUserName(userName.trim().toLowerCase()),
-      ]);
+      const {existingEmail, existingUserName} = await validateEmailAndUsername();
 
-      if (existingEmail || existingUserName) throw new Error('User already exists');
+      if (existingEmail && existingUserName) throw new Error('User already exists');
 
       const hashedPassword = await core.hashPassword(password);
       const newUser = await authRepository.createUser(
         name,
-        normalizedUserName,
-        normalizedEmail,
+        existingUserName,
+        existingEmail,
         hashedPassword,
       );
 
@@ -31,14 +38,11 @@ class AuthService {
     }
   }
 
-  async loginUser(userName, email, password) {
+  async loginUser(password) {
     try {
-      const [existingEmail, existingUserName] = await Promise.all([
-        authRepository.findByEmail(email.trim().toLowerCase()),
-        authRepository.findByUserName(userName.trim().toLowerCase()),
-      ]);
+      const {existingEmail, existingUserName} = await validateEmailAndUsername();
 
-      if (!existingEmail || !existingUserName)
+      if (!existingEmail && !existingUserName)
         throw new Error('User does not already exists  in the database');
 
       const comparePassword = core.comparePassword(password, existingEmail.password);
@@ -57,7 +61,7 @@ class AuthService {
     }
   }
 
-  async forgetPassword(email) {
+  forgetPassword(email) {
     try {
       console.log('hello');
     } catch (error) {
