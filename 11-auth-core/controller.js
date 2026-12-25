@@ -2,8 +2,7 @@ import { authService } from './service.js';
 class AuthController {
   async registerUser(name, userName, email, password) {
     try {
-      const result = await authService.registerUser(name, userName, email, password);
-      return result;
+      return await authService.registerUser(name, userName, email, password);
     } catch (error) {
       console.error(error);
       throw new Error('Failed to register user from controller');
@@ -12,19 +11,16 @@ class AuthController {
 
   async loginUser(userName, email, password) {
     try {
-      const result = await authService.loginUser(userName, email, password);
-
-      return result;
+      return await authService.loginUser(userName, email, password);
     } catch (error) {
       console.error(error);
       throw new Error('Failed to login user from controller');
     }
   }
 
-  async forgetPassword(email) {
+  forgetPassword(email) {
     try {
-      const result = await authService.forgetPassword(email);
-      return result;
+      return authService.forgetPassword(email);
     } catch (error) {
       console.error(error);
       throw new Error('Failed to forget password from controller');
