@@ -5,6 +5,6 @@ export default defineConfig({
   schema: './schema.js',
   out: './data/migrations',
   dbCredentials: {
-    url: 'file:auth.sqlite',
+    url: 'file:./data/auth.sqlite',
   },
 });
