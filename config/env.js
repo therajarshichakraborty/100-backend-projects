@@ -1,11 +1,10 @@
+import dotenv from 'dotenv';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import dotenv from 'dotenv';
 import { z } from 'zod';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
 dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
 
 const emptyToUndefined = (value) =>
@@ -81,9 +80,7 @@ const envSchema = z.object({
   GRAFANA_URL: optionalUrl(/^https?$/, 'GRAFANA_URL must be a valid http(s):// URL'),
 });
 
-/* type Env = z.infer<typeof envSchema>; */
-
-const formatIssues = (error)=>
+const formatIssues = (error) =>
   error.issues
     .map((issue) => {
       const key = issue.path.length > 0 ? issue.path.join('.') : 'env';
